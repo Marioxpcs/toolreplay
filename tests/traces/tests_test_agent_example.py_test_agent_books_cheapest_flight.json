@@ -1,0 +1,40 @@
+{
+  "calls": [
+    {
+      "cost_usd": 0.001,
+      "error": null,
+      "input": {
+        "city": "Toronto"
+      },
+      "latency_ms": 0.002,
+      "name": "search_flights",
+      "output": {
+        "flights": [
+          {
+            "id": "F1",
+            "price": 420
+          },
+          {
+            "id": "F2",
+            "price": 310
+          }
+        ]
+      }
+    },
+    {
+      "cost_usd": 0.002,
+      "error": null,
+      "input": {
+        "flight_id": "F2"
+      },
+      "latency_ms": 0.001,
+      "name": "book_flight",
+      "output": {
+        "flight_id": "F2",
+        "status": "confirmed"
+      }
+    }
+  ],
+  "metadata": {},
+  "name": "test_agent_books_cheapest_flight"
+}

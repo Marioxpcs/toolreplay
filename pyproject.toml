@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toolreplay"
+version = "0.1.0"
+description = "Record and replay LLM agent tool calls in pytest. Test agents offline with assertions on tools, schemas, cost, and latency."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mario Ezeh" }]
+keywords = ["llm", "agents", "pytest", "testing", "tool calls", "mcp"]
+classifiers = [
+  "Framework :: Pytest",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["pydantic>=2.0", "pytest>=7.0", "jsonschema>=4.0"]
+
+[project.optional-dependencies]
+dev = ["build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Marioxpcs/toolreplay"
+Issues = "https://github.com/Marioxpcs/toolreplay/issues"
+
+[project.scripts]
+toolreplay = "toolreplay.cli:main"
+
+[project.entry-points.pytest11]
+toolreplay = "toolreplay.plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolreplay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+toolreplay_dir = "tests/traces"
