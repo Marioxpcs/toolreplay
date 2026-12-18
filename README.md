@@ -48,6 +48,24 @@ Commit the trace files. Re-record whenever the agent's behavior changes on purpo
 | `assert_max_latency(trace, ms)` | total latency under a limit |
 | `assert_no_errors(trace)` | no tool raised |
 
+## Tracking LLM cost
+
+Wrap your model call like any other tool and give it a cost function. Works with OpenAI, Anthropic, and LiteLLM style responses, as objects or dicts.
+
+```python
+from toolreplay import price_per_mtok, litellm_cost, assert_max_cost
+
+# your own prices, in USD per million tokens
+ask = toolreplay.tool("llm", cost=price_per_mtok(3.00, 15.00))(call_model)
+
+# or let LiteLLM supply prices (pip install "toolreplay[litellm]")
+ask = toolreplay.tool("llm", cost=litellm_cost)(call_model)
+
+assert_max_cost(toolreplay.trace, 0.05)
+```
+
+No price table is bundled, because prices change. Recorded responses are saved as plain JSON, so on replay your code receives a dict instead of the provider response object.
+
 ## Strict input checking
 
 By default replay returns recorded outputs in order per tool. To also fail when the agent calls a tool with different input than was recorded:
@@ -81,7 +99,6 @@ Sync and async tools are both supported.
 
 ## Roadmap
 
-- LiteLLM and OpenAI response cost helpers
 - MCP tool call capture
 - Trace redaction for secrets
 - Pytest report summary of cost and latency per test
